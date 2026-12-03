@@ -250,8 +250,7 @@ def publishv2_gather_metadata(
 
 
 class Publishv2(GladierBaseTool):
-    """Publish tooling is an extension to the original publish gladier tool, and allows
-    for similar style publication of files and folders without the globus-pilot requirement.
+    """Publish tooling for publishing files and folders to a Globus Search index and a Globus Collection.
 
     Publishv2 allows for specifying a file or folder on a Globus Collection, and "publishing" the
     data. Publication consists of first gathering metadata on the file or folder, cataloguing the

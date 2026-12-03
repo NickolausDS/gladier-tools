@@ -11,6 +11,10 @@ All notable changes to this project will be documented in this file. See [standa
 * AsymmetricEncrypt now raises a clear error if the file is too large for the RSA key
 * Encrypt docstring incorrectly stated that the original file was overwritten
 
+### Removed
+
+* **BREAKING:** The original `Publish` tool (`gladier_tools.publish.Publish`) based on `globus-pilot` has been removed, along with the `globus-pilot` dependency. Use `Publishv2` instead.
+
 ### Deprecations
 
 * The encryption tools (`Encrypt`, `Decrypt`, `AsymmetricEncrypt`, `AsymmetricDecrypt`) are deprecated and will be removed in a future release.
