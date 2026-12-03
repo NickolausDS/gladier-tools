@@ -16,6 +16,7 @@ All notable changes to this project will be documented in this file. See [standa
 ### Removed
 
 * **BREAKING:** The original `Publish` tool (`gladier_tools.publish.Publish`) based on `globus-pilot` has been removed, along with the `globus-pilot` dependency. Use `Publishv2` instead.
+* **BREAKING:** Removed the experimental `gladier_tools.experimental` tools (`GlobusMkDir` and the experimental base tool classes) has been removed.
 
 ### Deprecations
 
