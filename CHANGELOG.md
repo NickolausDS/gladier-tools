@@ -20,7 +20,7 @@ All notable changes to this project will be documented in this file. See [standa
 
 ### Build
 
-* Packaging moved from `setup.py`/`requirements.txt` to `pyproject.toml`, with versions derived from git tags (setuptools-scm). Python 3.9+ is now required.
+* Packaging moved from `setup.py`/`requirements.txt` to `pyproject.toml`, with versions derived from git tags (setuptools-scm). Python 3.9+ is now required. Only 3.10+ are supported.
 
 ### [0.5.4](https://github.com/globus-gladier/gladier_tools/compare/v0.5.3...v0.5.4) (2024-10-22)
 
