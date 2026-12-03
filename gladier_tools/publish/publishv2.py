@@ -59,7 +59,14 @@ def publishv2_gather_metadata(
         def detect_mimetype(filename):
             if puremagic is not None:
                 try:
-                    return puremagic.magic_file(str(filename))[0].mime_type
+                    mime_type = puremagic.magic_file(str(filename))[0].mime_type
+                    # Newer puremagic versions detect tab-separated files as csv. Prefer the
+                    # more specific type from the file extension.
+                    if mime_type == "text/csv":
+                        ext_type, _ = mimetypes.guess_type(filename, strict=True)
+                        if ext_type == "text/tab-separated-values":
+                            return ext_type
+                    return mime_type
                 except (IndexError, ValueError):
                     """Skip puremagic on IndexError (No mimetype could be found) or on ValueError
                     (file was empty)."""
@@ -97,9 +104,9 @@ def publishv2_gather_metadata(
         if dataset.is_file():
             file_list = [dataset]
         else:
-            # Glob together all directories, then iterate over them for all files
-            file_list = [dir.iterdir() for dir in dataset.glob("**")]
-            file_list = [f for subgroup in file_list for f in subgroup]
+            # Recursively find everything below the dataset. (Note: ``glob("**")`` also matches
+            # files on Python 3.13+, so it cannot be used to find only directories.)
+            file_list = list(dataset.rglob("*"))
         file_list = [
             (
                 local_abspath,
