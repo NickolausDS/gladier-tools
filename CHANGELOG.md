@@ -10,6 +10,8 @@ All notable changes to this project will be documented in this file. See [standa
 * AsymmetricDecrypt failed with password protected keys, since the password was passed as a string instead of bytes
 * AsymmetricEncrypt now raises a clear error if the file is too large for the RSA key
 * Encrypt docstring incorrectly stated that the original file was overwritten
+* Publishv2 failed with `NotADirectoryError` on Python 3.13+ when gathering metadata for a folder
+* Publishv2 detected `.tsv` files as `text/csv` with newer versions of puremagic
 
 ### Removed
 
