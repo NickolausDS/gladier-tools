@@ -34,11 +34,18 @@ def encrypt(**data):
 class Encrypt(GladierBaseTool):
     """
     The Encrypt tool takes in a file and a password to perform
-    128-bit AES symmetric key encryption on the file.
-    The original contents of the file are overwritten with the encrypted text.
-    Adds an extension (.aes) to the name of the file.
+    Fernet (AES-128-CBC with HMAC-SHA256) symmetric key encryption on the file.
+    The original file is left in place and the encrypted contents are written
+    to a new file, which has the extension (.aes) added to its name.
+    The whole file is read into memory, so this is not suitable for large files.
     It has not been found to be compatible with 3rd party encryption/decryption
     tools.
+
+    .. deprecated:: 0.6.0
+        Fernet encryption reads the entire file into memory (several times the file size), so it is
+        unsuitable for large files, and the password is converted to a key with an unsalted, fast
+        hash that offers little protection against brute-force attacks.
+        This tool will be removed in a future release.
 
     FuncX Functions:
 
@@ -53,6 +60,19 @@ class Encrypt(GladierBaseTool):
         funcx endpoint.
     :returns output_path: Location of the encrypted file.
     """
+
+    def __init__(self, *args, **kwargs):
+        import warnings
+        warnings.warn(
+            'The Encrypt tool is deprecated and will be removed in a future '
+            'release. Fernet encryption reads the entire file into memory (several '
+            'times the file size), so it is unsuitable for large files, and the '
+            'password is converted to a key with an unsalted, fast hash that offers '
+            'little protection against brute-force attacks.',
+            DeprecationWarning,
+            stacklevel=2,
+        )
+        super().__init__(*args, **kwargs)
 
     compute_functions = [encrypt]
     required_input = [

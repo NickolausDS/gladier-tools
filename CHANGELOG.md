@@ -2,6 +2,26 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### Unreleased
+
+### Bug Fixes
+
+* AsymmetricDecrypt overwrote the encrypted input file when `output_file` contained `~`
+* AsymmetricDecrypt failed with password protected keys, since the password was passed as a string instead of bytes
+* AsymmetricEncrypt now raises a clear error if the file is too large for the RSA key
+* Encrypt docstring incorrectly stated that the original file was overwritten
+
+### Deprecations
+
+* The encryption tools (`Encrypt`, `Decrypt`, `AsymmetricEncrypt`, `AsymmetricDecrypt`) are deprecated and will be removed in a future release.
+  * `Encrypt`/`Decrypt` read the whole file into memory (several times the file size), so they are not suitable for large files. Passwords are also turned into keys with an unsalted, fast hash, which gives little protection against brute-force attacks.
+  * `AsymmetricEncrypt`/`AsymmetricDecrypt` encrypt the file directly with RSA, which can only handle files smaller than the key (190 bytes for a 2048-bit key). They fail on any real-world file.
+  * Use an established tool such as `age` or GPG (run with `ShellCmdTool`) instead.
+
+### Build
+
+* Packaging moved from `setup.py`/`requirements.txt` to `pyproject.toml`, with versions derived from git tags (setuptools-scm). Python 3.9+ is now required.
+
 ### [0.5.4](https://github.com/globus-gladier/gladier_tools/compare/v0.5.3...v0.5.4) (2024-10-22)
 
 

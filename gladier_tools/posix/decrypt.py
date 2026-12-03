@@ -44,6 +44,12 @@ class Decrypt(GladierBaseTool):
     It has not been found to be compatible with 3rd party
     encryption/decryption tools.
 
+    .. deprecated:: 0.6.0
+        Fernet encryption reads the entire file into memory (several times the file size), so it is
+        unsuitable for large files, and the password is converted to a key with an unsalted, fast
+        hash that offers little protection against brute-force attacks.
+        This tool will be removed in a future release.
+
     FuncX Functions:
 
     * decrypt (funcx_endpoint_compute)
@@ -59,6 +65,19 @@ class Decrypt(GladierBaseTool):
         endpoint.
     :returns output_path: Location of the decrypted file.
     """
+
+    def __init__(self, *args, **kwargs):
+        import warnings
+        warnings.warn(
+            'The Decrypt tool is deprecated and will be removed in a future '
+            'release. Fernet encryption reads the entire file into memory (several '
+            'times the file size), so it is unsuitable for large files, and the '
+            'password is converted to a key with an unsalted, fast hash that offers '
+            'little protection against brute-force attacks.',
+            DeprecationWarning,
+            stacklevel=2,
+        )
+        super().__init__(*args, **kwargs)
 
     compute_functions = [decrypt]
     required_input = [

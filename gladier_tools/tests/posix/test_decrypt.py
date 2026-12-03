@@ -3,11 +3,11 @@ import pathlib
 from gladier_tools.posix.decrypt import decrypt
 from unittest.mock import patch, mock_open
 
-MOCK_ENCRYPTED_DATA = bytes('''
+MOCK_ENCRYPTED_DATA = bytes(''.join('''
 gAAAAABhlaEF-8qPrlFItnnr6yhGq3FDvjhXeUtySlPL3YZcthI5AKzMvPxfGkL9k3-O5ASmDo3HfUezlnI4ztq1N4YIZJZG5ew
 -HKZAkrKAt24eovme8hGq7ZNBzQh-mc5q-XRfuwGFun2iMS8KKrKrEtoDOYUAC898ekdjqTakMF9zb_-aHjPYpwwNweF-KoxBDi
 oVNneg0X0HC3FG-WBEGJsYPLwmYaRiT9xf5Ul7HiLei5wvJe3GxtB5YagmHXsnBnVy5VvM
-''', 'utf-8')
+'''.split()), 'utf-8')
 
 
 def test_decrypt():

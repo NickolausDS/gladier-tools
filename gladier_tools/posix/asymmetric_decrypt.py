@@ -13,6 +13,9 @@ def asymmetric_decrypt(**data):
         private_file = os.path.expanduser(private_file)
 
     password = data.get('asym_decrypt_password', None)
+    if isinstance(password, str):
+        # Flow inputs are JSON, so the password arrives as a string
+        password = password.encode('utf-8')
 
     with open(private_file, 'rb') as pri_file:
         private_key = load_ssh_private_key(pri_file.read(), password)
@@ -35,7 +38,7 @@ def asymmetric_decrypt(**data):
 
     output_file = data.get('output_file', infile[:len(infile)-4])
     if '~' in output_file:
-        output_file = os.path.expanduser(infile)
+        output_file = os.path.expanduser(output_file)
 
     with open(output_file, 'wb') as outfile:
         outfile.write(plaintext)
@@ -54,6 +57,12 @@ class AsymmetricDecrypt(GladierBaseTool):
     It has not been found to be compatible with 3rd party encryption/decryption
     tools.
 
+    .. deprecated:: 0.6.0
+        RSA-OAEP can only encrypt a payload smaller than the key size (190 bytes for a 2048-bit
+        key), so this tool fails on any real file. Use a hybrid scheme or an established tool such
+        as age or GPG.
+        This tool will be removed in a future release.
+
     FuncX Functions:
 
     * asymmetric_decrypt (funcx_endpoint_compute)
@@ -64,11 +73,25 @@ class AsymmetricDecrypt(GladierBaseTool):
     :param funcx_endpoint_compute: By default, uses the ``compute``
         funcx endpoint.
     :param asym_decrypt_password: (Optional) If the private file is password
-        protected, pass it in through this argument.
+        protected, pass it in through this argument. Password protected
+        OpenSSH keys require the ``bcrypt`` package on the endpoint.
     :param output_file: (Optional) Path to the output file which holds the
         decrypted contents.
     :returns output_path: Location of the decrypted file.
     """
+
+    def __init__(self, *args, **kwargs):
+        import warnings
+        warnings.warn(
+            'The AsymmetricDecrypt tool is deprecated and will be removed in a '
+            'future release. RSA-OAEP can only encrypt a payload smaller than the '
+            'key size (190 bytes for a 2048-bit key), so this tool fails on any '
+            'real file. Use a hybrid scheme or an established tool such as age or '
+            'GPG.',
+            DeprecationWarning,
+            stacklevel=2,
+        )
+        super().__init__(*args, **kwargs)
 
     compute_functions = [asymmetric_decrypt]
     required_input = [
