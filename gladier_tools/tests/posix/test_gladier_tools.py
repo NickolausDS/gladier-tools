@@ -29,3 +29,20 @@ def test_use_gladier_tool(import_string):
         gladier_tools = [import_string]
 
     MyGladierClass(login_manager=MOCK_LOGIN_MANAGER)
+
+
+DEPRECATED_TOOLS = [
+    'gladier_tools.posix.Encrypt',
+    'gladier_tools.posix.Decrypt',
+    'gladier_tools.posix.AsymmetricEncrypt',
+    'gladier_tools.posix.AsymmetricDecrypt',
+]
+
+
+@pytest.mark.parametrize('import_string', DEPRECATED_TOOLS)
+def test_encryption_tools_deprecated(import_string):
+    import importlib
+    module_name, class_name = import_string.rsplit('.', 1)
+    tool_class = getattr(importlib.import_module(module_name), class_name)
+    with pytest.warns(DeprecationWarning, match='deprecated and will be removed'):
+        tool_class()

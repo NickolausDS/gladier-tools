@@ -22,6 +22,14 @@ def asymmetric_encrypt(**data):
     with open(infile, 'rb') as in_file:
         message = in_file.read()
 
+    # RSA-OAEP can only encrypt a payload smaller than the key, minus padding
+    max_size = public_key.key_size // 8 - 2 * hashes.SHA256.digest_size - 2
+    if len(message) > max_size:
+        raise ValueError(
+            f'{infile} is {len(message)} bytes, but RSA encryption with this '
+            f'{public_key.key_size}-bit key can only encrypt up to {max_size} bytes.'
+        )
+
     ciphertext = public_key.encrypt(
         message,
         padding.OAEP(
@@ -45,6 +53,14 @@ class AsymmetricEncrypt(GladierBaseTool):
     Adds an extension (.rsa) to the name of the file.
     It has not been found to be compatible with 3rd party encryption/decryption
     tools.
+    The file is encrypted directly with RSA, so it can be no larger than the key
+    allows (190 bytes for a 2048-bit key). Larger files raise a ValueError.
+
+    .. deprecated:: 0.6.0
+        RSA-OAEP can only encrypt a payload smaller than the key size (190 bytes for a 2048-bit
+        key), so this tool fails on any real file. Use a hybrid scheme or an established tool such
+        as age or GPG.
+        This tool will be removed in a future release.
 
     FuncX Functions:
 
@@ -57,6 +73,19 @@ class AsymmetricEncrypt(GladierBaseTool):
         funcx endpoint.
     :returns output_path: Location of the encrypted file.
     """
+
+    def __init__(self, *args, **kwargs):
+        import warnings
+        warnings.warn(
+            'The AsymmetricEncrypt tool is deprecated and will be removed in a '
+            'future release. RSA-OAEP can only encrypt a payload smaller than the '
+            'key size (190 bytes for a 2048-bit key), so this tool fails on any '
+            'real file. Use a hybrid scheme or an established tool such as age or '
+            'GPG.',
+            DeprecationWarning,
+            stacklevel=2,
+        )
+        super().__init__(*args, **kwargs)
 
     compute_functions = [asymmetric_encrypt]
     required_input = [

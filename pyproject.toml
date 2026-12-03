@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=77", "setuptools-scm>=8"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gladier-tools"
+description = "A set of reusable Gladier Tools"
+readme = "README.rst"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "The Gladier Team" }]
+maintainers = [{ name = "The Gladier Team" }]
+requires-python = ">=3.9"
+dynamic = ["version"]
+classifiers = [
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Developers",
+    "Operating System :: POSIX",
+    "Operating System :: MacOS :: MacOS X",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+]
+dependencies = [
+    "gladier>=0.9.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/globus-gladier/gladier-tools"
+
+[dependency-groups]
+test = [
+    "pytest",
+    "pytest-cov",
+    "flake8",
+    # Required for publish v1
+    "globus-pilot>=0.6.2",
+    # Required for publish v2
+    "datacite",
+    "puremagic",
+    # Required for password protected ssh keys in the (deprecated) asymmetric tools
+    "bcrypt",
+]
+build = [
+    "build",
+    "twine",
+]
+
+[tool.setuptools.packages.find]
+include = ["gladier_tools*"]
+
+[tool.setuptools_scm]
+# Versions are derived from git tags like v0.5.4
+tag_regex = "^v(?P<version>[0-9]+(?:\\.[0-9]+)*)$"
+
+[tool.pytest.ini_options]
+testpaths = ["gladier_tools/tests"]
