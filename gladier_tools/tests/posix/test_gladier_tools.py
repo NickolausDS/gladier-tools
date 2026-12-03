@@ -17,7 +17,7 @@ GLADIER_TOOLS = [
     'gladier_tools.globus.Transfer',
 
     # Publish
-    'gladier_tools.publish.Publish',
+    'gladier_tools.publish.Publishv2',
 ]
 
 
