@@ -128,3 +128,6 @@ dmypy.json
 # Pyre type checker
 .pyre/
 /dev-scratch/
+
+# Local service account credentials for integration tests -- never commit
+*_creds.sh
